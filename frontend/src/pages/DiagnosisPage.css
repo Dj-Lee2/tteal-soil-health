@@ -1,0 +1,5 @@
+.diagnosis-field__range--impossible { color: var(--destructive-strong); }
+.diagnosis-overview__warning { margin: 12px 0 0; color: var(--warning-strong); font-size: var(--fs-label); }
+.diagnosis-reference-list { margin: 12px 0 0; padding-left: 24px; }
+.diagnosis-reference-list li { margin: 6px 0; overflow-wrap: anywhere; }
+.diagnosis-literature-note { color: var(--warning-strong); font-size: var(--fs-label); }

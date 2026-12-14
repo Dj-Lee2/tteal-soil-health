@@ -1,0 +1,2 @@
+# git archive가 배포본에 커밋 ID를 적는다(/api/v1/version의 source_revision). 작업 폴더에서는 치환되지 않는다.
+backend/src/soil_health/_source_revision.txt export-subst

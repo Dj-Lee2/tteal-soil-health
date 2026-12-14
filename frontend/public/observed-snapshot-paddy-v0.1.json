@@ -1,0 +1,739 @@
+{
+  "analysis": {
+    "consensus_indicator_ids": [
+      "available_silicate",
+      "beta_glucosidase_activity",
+      "dehydrogenase_activity",
+      "exchangeable_mg",
+      "organic_matter",
+      "soil_hardness",
+      "water_holding_capacity"
+    ],
+    "primary": {
+      "bootstrap": {
+        "domain_inclusion_frequency": {
+          "biological": 1.0,
+          "chemical": 1.0,
+          "physical": 0.999
+        },
+        "iterations_completed": 1000,
+        "iterations_failed": 0,
+        "iterations_requested": 1000,
+        "jaccard_median": 0.7272727272727273
+      },
+      "cumulative_variance_ratio": 0.6331317257021293,
+      "retained_component_count": 6,
+      "run_id": "mds_557474688a4da24f6f47bdd6",
+      "selected_indicator_ids": [
+        "water_holding_capacity",
+        "soil_hardness",
+        "organic_matter",
+        "available_silicate",
+        "total_nitrogen",
+        "exchangeable_mg",
+        "dehydrogenase_activity",
+        "beta_glucosidase_activity"
+      ],
+      "variant": "skewness_triggered_transform"
+    },
+    "protocol_version": "pca-mds-observed-pilot-v0.1",
+    "sensitivities": [
+      {
+        "jaccard_with_primary": 0.7,
+        "label": "원값 민감도",
+        "retained_component_count": 6,
+        "selected_indicator_ids": [
+          "water_holding_capacity",
+          "soil_hardness",
+          "organic_matter",
+          "available_silicate",
+          "cation_exchange_capacity",
+          "exchangeable_mg",
+          "soil_respiration",
+          "dehydrogenase_activity",
+          "beta_glucosidase_activity"
+        ],
+        "sensitivity_id": "raw_values"
+      },
+      {
+        "jaccard_with_primary": 0.25,
+        "label": "권역 중심화 민감도",
+        "retained_component_count": 6,
+        "selected_indicator_ids": [
+          "soil_hardness",
+          "ph",
+          "organic_matter",
+          "available_phosphorus",
+          "exchangeable_mg",
+          "microbial_biomass_carbon",
+          "microbial_biomass_nitrogen"
+        ],
+        "sensitivity_id": "region_centered"
+      }
+    ]
+  },
+  "cohort": {
+    "candidate_indicators": 21,
+    "complete_case_samples": 799,
+    "exact_duplicate_rows": 0,
+    "excluded_complete_case_samples": 1,
+    "land_use": "논",
+    "localities": null,
+    "regions": 8,
+    "stable_source_keys": 800,
+    "total_samples": 800
+  },
+  "confidentiality": "private_local_aggregate",
+  "downloads": {
+    "management_template_available": false,
+    "reports_available": false
+  },
+  "gates": [
+    {
+      "gate_id": "shi_scoring",
+      "label": "SHI 점수화",
+      "reason": "대표지표 방향성·점수곡선·가중치·기준분포가 확정되지 않음",
+      "requirements": [
+        "지표별 건강 방향성 승인",
+        "비선형 점수곡선과 기준분포 결정",
+        "가중치 민감도 및 외부 타당화"
+      ],
+      "status": "locked"
+    },
+    {
+      "gate_id": "management_comparison",
+      "label": "관리체계 비교",
+      "reason": "현재 워크북에 관리체계 구분 변수가 없음",
+      "requirements": [
+        "800개 포장의 관리체계 입력 양식 보완",
+        "비교계획 사전 확정"
+      ],
+      "status": "blocked"
+    },
+    {
+      "gate_id": "external_validation",
+      "label": "외부 타당화",
+      "reason": "수량·품질·전문가 판정 또는 별도 표본이 없음",
+      "requirements": [
+        "독립 외부 준거 확보",
+        "지역 외삽성 검증"
+      ],
+      "status": "pending"
+    },
+    {
+      "gate_id": "operational_publication",
+      "label": "운영 점수 공개",
+      "reason": "현재 결과는 탐색적 후보 선발이며 진단·등급·처방이 아님",
+      "requirements": [
+        "SHI 개발 게이트 통과",
+        "개인정보·재식별 위험 검토"
+      ],
+      "status": "locked"
+    }
+  ],
+  "generated_at_utc": "2026-08-11T10:47:18.841512Z",
+  "indicator_evidence": [
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "β-Glu",
+      "domain": "biological",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "A_full_matrix_consensus_candidate",
+      "indicator_id": "beta_glucosidase_activity",
+      "leave_one_region_selected_count": 6,
+      "primary_bootstrap_frequency": 0.829,
+      "primary_selected": true,
+      "raw_bootstrap_frequency": 1.0,
+      "raw_selected": true,
+      "region_centered_frequency": 0.29,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.6239913694428164,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "치환성 마그네슘",
+      "domain": "chemical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "A_full_matrix_consensus_candidate",
+      "indicator_id": "exchangeable_mg",
+      "leave_one_region_selected_count": 8,
+      "primary_bootstrap_frequency": 1.0,
+      "primary_selected": true,
+      "raw_bootstrap_frequency": 1.0,
+      "raw_selected": true,
+      "region_centered_frequency": 0.997,
+      "region_centered_selected": true,
+      "regional_epsilon_squared": 0.051689588180439054,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "유효규산",
+      "domain": "chemical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "A_full_matrix_consensus_candidate",
+      "indicator_id": "available_silicate",
+      "leave_one_region_selected_count": 8,
+      "primary_bootstrap_frequency": 0.953,
+      "primary_selected": true,
+      "raw_bootstrap_frequency": 0.65,
+      "raw_selected": true,
+      "region_centered_frequency": 0.328,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.11584439534839142,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "유기물",
+      "domain": "chemical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "A_full_matrix_consensus_candidate",
+      "indicator_id": "organic_matter",
+      "leave_one_region_selected_count": 8,
+      "primary_bootstrap_frequency": 0.93,
+      "primary_selected": true,
+      "raw_bootstrap_frequency": 0.934,
+      "raw_selected": true,
+      "region_centered_frequency": 0.873,
+      "region_centered_selected": true,
+      "regional_epsilon_squared": 0.22279988084066057,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "수분보유력",
+      "domain": "physical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "A_full_matrix_consensus_candidate",
+      "indicator_id": "water_holding_capacity",
+      "leave_one_region_selected_count": 8,
+      "primary_bootstrap_frequency": 0.993,
+      "primary_selected": true,
+      "raw_bootstrap_frequency": 1.0,
+      "raw_selected": true,
+      "region_centered_frequency": 0.106,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.5289424663299661,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "DHA",
+      "domain": "biological",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "B_sensitivity_or_geography_candidate",
+      "indicator_id": "dehydrogenase_activity",
+      "leave_one_region_selected_count": 7,
+      "primary_bootstrap_frequency": 0.949,
+      "primary_selected": true,
+      "raw_bootstrap_frequency": 0.57,
+      "raw_selected": true,
+      "region_centered_frequency": 0.006,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.4058193437118577,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "미생물체 질소",
+      "domain": "biological",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "B_sensitivity_or_geography_candidate",
+      "indicator_id": "microbial_biomass_nitrogen",
+      "leave_one_region_selected_count": 3,
+      "primary_bootstrap_frequency": 0.4,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.141,
+      "raw_selected": false,
+      "region_centered_frequency": 0.63,
+      "region_centered_selected": true,
+      "regional_epsilon_squared": 0.4963522523740628,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "토양호흡",
+      "domain": "biological",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "B_sensitivity_or_geography_candidate",
+      "indicator_id": "soil_respiration",
+      "leave_one_region_selected_count": 0,
+      "primary_bootstrap_frequency": 0.004,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.886,
+      "raw_selected": true,
+      "region_centered_frequency": 0.013,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.3124869639159595,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "미생물체 탄소",
+      "domain": "biological",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "B_sensitivity_or_geography_candidate",
+      "indicator_id": "microbial_biomass_carbon",
+      "leave_one_region_selected_count": 0,
+      "primary_bootstrap_frequency": 0.002,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.192,
+      "raw_selected": false,
+      "region_centered_frequency": 0.603,
+      "region_centered_selected": true,
+      "regional_epsilon_squared": 0.0943977743924361,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "총질소",
+      "domain": "chemical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "B_sensitivity_or_geography_candidate",
+      "indicator_id": "total_nitrogen",
+      "leave_one_region_selected_count": 4,
+      "primary_bootstrap_frequency": 0.69,
+      "primary_selected": true,
+      "raw_bootstrap_frequency": 0.025,
+      "raw_selected": false,
+      "region_centered_frequency": 0.193,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.07156171854123466,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "pH",
+      "domain": "chemical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "B_sensitivity_or_geography_candidate",
+      "indicator_id": "ph",
+      "leave_one_region_selected_count": 2,
+      "primary_bootstrap_frequency": 0.294,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.123,
+      "raw_selected": false,
+      "region_centered_frequency": 0.838,
+      "region_centered_selected": true,
+      "regional_epsilon_squared": 0.3066915881223911,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "양이온교환용량",
+      "domain": "chemical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "B_sensitivity_or_geography_candidate",
+      "indicator_id": "cation_exchange_capacity",
+      "leave_one_region_selected_count": 1,
+      "primary_bootstrap_frequency": 0.1,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.807,
+      "raw_selected": true,
+      "region_centered_frequency": 0.497,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.19918300845533954,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "유효인산",
+      "domain": "chemical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "B_sensitivity_or_geography_candidate",
+      "indicator_id": "available_phosphorus",
+      "leave_one_region_selected_count": 0,
+      "primary_bootstrap_frequency": 0.053,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.336,
+      "raw_selected": false,
+      "region_centered_frequency": 0.951,
+      "region_centered_selected": true,
+      "regional_epsilon_squared": 0.057363256895814445,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "경도",
+      "domain": "physical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "B_sensitivity_or_geography_candidate",
+      "indicator_id": "soil_hardness",
+      "leave_one_region_selected_count": 5,
+      "primary_bootstrap_frequency": 0.68,
+      "primary_selected": true,
+      "raw_bootstrap_frequency": 0.335,
+      "raw_selected": true,
+      "region_centered_frequency": 0.842,
+      "region_centered_selected": true,
+      "regional_epsilon_squared": 0.11313599053051522,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "AP",
+      "domain": "biological",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "C_not_shortlisted_by_current_statistics",
+      "indicator_id": "ap_activity",
+      "leave_one_region_selected_count": 0,
+      "primary_bootstrap_frequency": 0.155,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.19,
+      "raw_selected": false,
+      "region_centered_frequency": 0.239,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.29104489847576953,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "URE",
+      "domain": "biological",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "C_not_shortlisted_by_current_statistics",
+      "indicator_id": "urease_activity",
+      "leave_one_region_selected_count": 1,
+      "primary_bootstrap_frequency": 0.088,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.398,
+      "raw_selected": false,
+      "region_centered_frequency": 0.049,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.2645217618310333,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "치환성 칼슘",
+      "domain": "chemical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "C_not_shortlisted_by_current_statistics",
+      "indicator_id": "exchangeable_ca",
+      "leave_one_region_selected_count": 3,
+      "primary_bootstrap_frequency": 0.363,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.005,
+      "raw_selected": false,
+      "region_centered_frequency": 0.424,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.11554267600602774,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "치환성 나트륨",
+      "domain": "chemical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "C_not_shortlisted_by_current_statistics",
+      "indicator_id": "exchangeable_na",
+      "leave_one_region_selected_count": 0,
+      "primary_bootstrap_frequency": 0.001,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.025,
+      "raw_selected": false,
+      "region_centered_frequency": 0.027,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.36322781419594297,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "치환성 칼륨",
+      "domain": "chemical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "C_not_shortlisted_by_current_statistics",
+      "indicator_id": "exchangeable_k",
+      "leave_one_region_selected_count": 0,
+      "primary_bootstrap_frequency": 0.0,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.024,
+      "raw_selected": false,
+      "region_centered_frequency": 0.001,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.07565796456503446,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "용적밀도",
+      "domain": "physical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "C_not_shortlisted_by_current_statistics",
+      "indicator_id": "bulk_density",
+      "leave_one_region_selected_count": 1,
+      "primary_bootstrap_frequency": 0.112,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.144,
+      "raw_selected": false,
+      "region_centered_frequency": 0.193,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.07931906094767557,
+      "score_status": "not_defined"
+    },
+    {
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "내수성입단율",
+      "domain": "physical",
+      "domain_raw_frequency": null,
+      "domain_transformed_frequency": null,
+      "evidence_tier": "C_not_shortlisted_by_current_statistics",
+      "indicator_id": "water_stable_aggregates",
+      "leave_one_region_selected_count": 0,
+      "primary_bootstrap_frequency": 0.07,
+      "primary_selected": false,
+      "raw_bootstrap_frequency": 0.018,
+      "raw_selected": false,
+      "region_centered_frequency": 0.185,
+      "region_centered_selected": false,
+      "regional_epsilon_squared": 0.3311858905706272,
+      "score_status": "not_defined"
+    }
+  ],
+  "project": {
+    "claim_type": "exploratory_indicator_selection",
+    "description": "800개 독립 논 필지 시료에서 대표 토양건강 지표와 지수 개발 근거를 검토하는 관찰연구",
+    "name": "전국 유기농 논 토양건강 연구",
+    "project_id": "observed-paddy-2023-provisional",
+    "validation_level": "exploratory"
+  },
+  "qc": {
+    "issues": [
+      {
+        "code": "ec_partial_measurement",
+        "count": 300,
+        "detail": "800포장 중 500포장만 EC 측정 — 완전사례 붕괴 방지 위해 후보에서 제외, ec_partial_context로 보존",
+        "handling": "excluded_from_candidate_set",
+        "label": "EC 부분 측정"
+      },
+      {
+        "code": "candidate_measurement_missing",
+        "count": 1,
+        "detail": "결측을 대치하지 않고 1개 포장(urease 결측)을 완전사례 PCA에서만 제외함",
+        "handling": "complete_case_exclusion_logged",
+        "label": "후보 지표 결측"
+      },
+      {
+        "code": "bulk_density_porosity_redundancy",
+        "count": 1,
+        "detail": "Pearson r=-0.99734; 두 변수를 PCA에 동시에 투입하지 않음",
+        "handling": "porosity_excluded_from_mds",
+        "label": "용적밀도·공극률 중복"
+      }
+    ],
+    "missing_measurement_cells": 1,
+    "missing_measurement_rows": 1,
+    "status": "passed_with_review_flags"
+  },
+  "regional_comparison": {
+    "effects": [
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "β-Glu",
+        "epsilon_squared": 0.6239913694428164,
+        "indicator_id": "beta_glucosidase_activity"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "수분보유력",
+        "epsilon_squared": 0.5289424663299661,
+        "indicator_id": "water_holding_capacity"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "미생물체 질소",
+        "epsilon_squared": 0.4963522523740628,
+        "indicator_id": "microbial_biomass_nitrogen"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "DHA",
+        "epsilon_squared": 0.4058193437118577,
+        "indicator_id": "dehydrogenase_activity"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "치환성 나트륨",
+        "epsilon_squared": 0.36322781419594297,
+        "indicator_id": "exchangeable_na"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "내수성입단율",
+        "epsilon_squared": 0.3311858905706272,
+        "indicator_id": "water_stable_aggregates"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "토양호흡",
+        "epsilon_squared": 0.3124869639159595,
+        "indicator_id": "soil_respiration"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "pH",
+        "epsilon_squared": 0.3066915881223911,
+        "indicator_id": "ph"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "AP",
+        "epsilon_squared": 0.29104489847576953,
+        "indicator_id": "ap_activity"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "URE",
+        "epsilon_squared": 0.2645217618310333,
+        "indicator_id": "urease_activity"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "유기물",
+        "epsilon_squared": 0.22279988084066057,
+        "indicator_id": "organic_matter"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "양이온교환용량",
+        "epsilon_squared": 0.19918300845533954,
+        "indicator_id": "cation_exchange_capacity"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "유효규산",
+        "epsilon_squared": 0.11584439534839142,
+        "indicator_id": "available_silicate"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "치환성 칼슘",
+        "epsilon_squared": 0.11554267600602774,
+        "indicator_id": "exchangeable_ca"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "경도",
+        "epsilon_squared": 0.11313599053051522,
+        "indicator_id": "soil_hardness"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "미생물체 탄소",
+        "epsilon_squared": 0.0943977743924361,
+        "indicator_id": "microbial_biomass_carbon"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "용적밀도",
+        "epsilon_squared": 0.07931906094767557,
+        "indicator_id": "bulk_density"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "치환성 칼륨",
+        "epsilon_squared": 0.07565796456503446,
+        "indicator_id": "exchangeable_k"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "총질소",
+        "epsilon_squared": 0.07156171854123466,
+        "indicator_id": "total_nitrogen"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "유효인산",
+        "epsilon_squared": 0.057363256895814445,
+        "indicator_id": "available_phosphorus"
+      },
+      {
+        "bh_q": 0.00020000000000000004,
+        "display_name": "치환성 마그네슘",
+        "epsilon_squared": 0.051689588180439054,
+        "indicator_id": "exchangeable_mg"
+      }
+    ],
+    "method": "permutation_kruskal_wallis",
+    "multiple_testing": "benjamini_hochberg_fdr",
+    "permutations": 4999,
+    "significant_indicator_count": 21,
+    "tested_indicator_count": 21
+  },
+  "schema_version": "observed-paddy-site-snapshot-v0.1",
+  "source": {
+    "external_upload_performed": false,
+    "row_level_measurements_included": false,
+    "source_modified": false,
+    "source_sha256": "f647cb8273d5ee89dbea2def3919624abaf281661bcb8a90bb8438d42e1ae1f1",
+    "synthetic": false
+  },
+  "study_contract": {
+    "analysis_unit_label": "한 논 필지의 독립 토양시료 1개",
+    "excluded_by_design": [
+      {
+        "column_name": "미생물다양성",
+        "reason": "전 행 미측정(800 결측); 관측값이 아님",
+        "treated_as_missing": false
+      },
+      {
+        "column_name": "EC",
+        "reason": "800행 중 500행만 측정 — 후보 포함 시 완전사례가 799→499로 붕괴해 후보에서 제외, ec_partial_context로 보존",
+        "treated_as_missing": false
+      }
+    ],
+    "external_sample_registry_available": false,
+    "independent_unit_confirmed": true,
+    "metadata_limits": [
+      {
+        "detail": "시트 표기 2023은 잠정이며 실제 채취연도로 확인되지 않음",
+        "field": "sampling_year",
+        "status": "provisional"
+      },
+      {
+        "detail": "현재 워크북에 채취 깊이가 없음",
+        "field": "sampling_depth",
+        "status": "not_available"
+      },
+      {
+        "detail": "현재 워크북에 관리체계 구분 열이 없음",
+        "field": "management_system",
+        "status": "not_available"
+      },
+      {
+        "detail": "워크북에 측정법 명칭이 없음; 균일 측정은 밭 v0.1 준용 가정",
+        "field": "measurement_method_names",
+        "status": "unconfirmed"
+      },
+      {
+        "detail": "AP 효소 지표의 정확한 전체 명칭이 확인되지 않음",
+        "field": "ap_acronym_full_name",
+        "status": "unconfirmed"
+      }
+    ],
+    "same_measurement_method_all_rows": true,
+    "specific_method_names_available": false
+  }
+}

@@ -1,0 +1,373 @@
+/* 공용 화면 부품 — ui/index.tsx와 짝. 2026-10-02 디자인 시스템 통일.
+   styles.css(화면별 규칙)보다 뒤에 불러와 공통 모양이 이긴다. 값은 전부 tokens.css 변수. */
+
+/* ── 쪽 머리 ─────────────────────────────────────────── */
+.ui-page-header,
+.page-heading,
+.docs-page__intro {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 24px;
+}
+.docs-page .docs-page__intro { margin-bottom: 4px; }
+.ui-page-header--actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.ui-page-header__text { display: grid; min-width: 0; gap: 6px; }
+.ui-page-header__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 쪽 제목(h1)은 sr-only — 설명·단추가 없는 머리는 자리를 차지하지 않는다(2026-10-03, ORFA처럼 내용이 같은 높이에서 시작) */
+.ui-page-header:not(:has(.ui-page-header__lead, .ui-page-header__actions, .docs-page__lead)) {
+  /* display:none이면 h1까지 화면 읽기에서 사라진다 — 자리만 0으로 접는다 */
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+}
+.ui-page-header h1,
+.page-heading h1,
+.docs-page__intro h1 {
+  margin: 0;
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+.ui-page-header__lead,
+.page-heading p,
+.docs-page__lead {
+  margin: 0;
+  max-width: 72ch;
+  color: var(--ink-soft);
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}
+.page-heading > div { display: grid; gap: 6px; min-width: 0; }
+
+/* ── 단추 ───────────────────────────────────────────── */
+.button {
+  min-height: 36px;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-control);
+  font-weight: var(--fw-medium);
+  transition-property: color, background-color, border-color, box-shadow, scale;
+  transition-duration: 140ms;
+}
+.button:not(:disabled):active { transform: none; scale: 0.98; }
+.button--primary { color: var(--primary-foreground); background: var(--primary); border-color: var(--primary); box-shadow: var(--shadow-xs); }
+.button--primary:hover:not(:disabled) { background: var(--action-fill-hover); border-color: var(--action-fill-hover); }
+.button--secondary { color: var(--foreground); background: var(--background); border-color: var(--border); box-shadow: var(--shadow-xs); }
+.button--secondary:hover:not(:disabled) { background: var(--accent); }
+/* ghost: 테두리 없는 낮은 단추(초기화·전체·해제·예시값 같은 보조 동작은 모두 이 모양) */
+.button--quiet { color: var(--ink-soft); background: transparent; border-color: transparent; box-shadow: none; }
+.button--quiet:hover:not(:disabled) { color: var(--foreground); background: var(--accent); }
+.button--danger { color: var(--destructive); background: transparent; border-color: var(--destructive-line); }
+.button--danger:hover:not(:disabled) { background: var(--destructive-soft); }
+.button:disabled { color: var(--muted-foreground); background: var(--muted-bg); border-color: transparent; box-shadow: none; opacity: 0.7; }
+.button--sm { min-height: 32px; padding: 4px 10px; font-size: var(--fs-micro); }
+@media (pointer: coarse) { .button { min-height: 44px; } }
+.button svg { flex: none; }
+
+/* ── 선택 단추(segmented) ─────────────────────────────── */
+.seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--muted-bg);
+}
+.seg__btn {
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: calc(var(--radius-sm) - 2px);
+  color: var(--ink-soft); /* muted-foreground(0.556)는 회색 바탕 위에서 4.34:1이라 본문 회색으로(AA 4.5:1) */
+  font-size: var(--fs-control);
+  font-weight: var(--fw-medium);
+}
+.seg__btn--active { color: var(--foreground); background: var(--background); box-shadow: var(--shadow-xs); font-weight: var(--fw-medium); }
+.dark .seg__btn--active { background: var(--accent); }
+@media (pointer: coarse) { .seg__btn { min-height: 44px; } }
+
+/* ── 배지 ───────────────────────────────────────────── */
+.ui-badge,
+.status-badge {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  background: transparent;
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.ui-badge--success, .status-badge--green { border-color: transparent; color: var(--primary-foreground); background: var(--primary); }
+.status-badge--navy { border-color: transparent; color: var(--secondary-foreground, var(--foreground)); background: var(--secondary); }
+.ui-badge--warning, .status-badge--amber { border-color: var(--warning-line); color: var(--warning-strong); background: var(--warning-soft); }
+.ui-badge--destructive, .status-badge--red { border-color: var(--destructive-line); color: var(--destructive-strong); background: var(--destructive-soft); }
+
+/* ── 안내 상자 ───────────────────────────────────────── */
+.ui-callout,
+.inline-notice {
+  display: grid;
+  gap: 4px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  background: var(--background);
+  font-size: var(--fs-label);
+  line-height: 1.6;
+}
+.inline-notice { display: flex; align-items: center; gap: 10px; }
+.ui-callout__title { margin: 0; color: var(--foreground); font-weight: var(--fw-medium); }
+.ui-callout__body { color: var(--ink-soft); }
+.ui-callout--warning, .inline-notice--warning { border-color: var(--warning-line); color: var(--warning-strong); background: var(--warning-soft); }
+.ui-callout--warning .ui-callout__title, .ui-callout--warning .ui-callout__body { color: var(--warning-strong); }
+.ui-callout--destructive { border-color: var(--destructive-line); color: var(--destructive-strong); background: var(--destructive-soft); }
+.ui-callout--destructive .ui-callout__title, .ui-callout--destructive .ui-callout__body { color: var(--destructive-strong); }
+.inline-notice--success { border-color: var(--border); color: var(--foreground); background: var(--muted-bg); }
+/* 적용 상태 띠(2단계 → 3단계 전달 등)는 안내 상자 모양 */
+.mds-applied { border-color: var(--border); border-radius: var(--radius); background: var(--muted-bg); }
+.mds-applied__text strong { color: var(--foreground); }
+
+/* ── 판·카드 ─────────────────────────────────────────── */
+.content-panel {
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: none;
+}
+.content-panel + .content-panel { margin-top: 16px; }
+/* 판 안의 판(카드 3겹)은 선만 남기고 바탕·그림자를 빼 겹이 보이지 않게 한다 */
+.content-panel .content-panel { padding: 16px 0 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: transparent; }
+@media (max-width: 640px) { .content-panel { padding: 16px; border-radius: var(--radius); } }
+
+.section-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
+.section-header h2 { margin: 0; color: var(--foreground); font-size: var(--fs-title); font-weight: var(--fw-semibold); }
+.section-header h3 { margin: 0; color: var(--foreground); font-size: var(--fs-body); font-weight: var(--fw-semibold); }
+.section-header p { margin: 6px 0 0; max-width: 72ch; color: var(--ink-soft); font-size: var(--fs-label); line-height: 1.6; }
+
+/* ── 입력칸 ─────────────────────────────────────────── */
+.shi-cut input,
+.diagnosis-input input,
+select.shi-card__curvesel {
+  min-height: 36px;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-sm);
+  background-color: var(--background); /* 단축 속성이면 점수 함수 고르기의 ▾ 화살표 그림까지 지워졌다 */
+  color: var(--foreground);
+  box-shadow: var(--shadow-xs);
+}
+.shi-cut input:focus-visible,
+.diagnosis-input input:focus-visible { outline: none; border-color: var(--ring-color); box-shadow: 0 0 0 3px var(--ring); }
+
+/* ── 이전·다음 단추 줄 ───────────────────────────────── */
+.stageflow-footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--border); }
+
+/* ── 숫자 카드 ───────────────────────────────────────── */
+.docs-card__label { display: inline-flex; align-items: center; gap: 6px; color: var(--muted-foreground); font-size: var(--fs-micro); font-weight: var(--fw-medium); }
+.docs-card__value { font-size: var(--fs-title); font-weight: var(--fw-semibold); }
+.docs-card__hint { color: var(--ink-soft); font-size: var(--fs-micro); line-height: 1.6; }
+
+/* ── 견본 화면(/design-system) ─────────────────────────────── */
+.design-page { display: grid; gap: 32px; min-width: 0; }
+.design-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.design-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.design-swatch { display: grid; gap: 6px; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius); font-size: var(--fs-micro); }
+.design-swatch > span:first-child { height: 40px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.design-swatch code { color: var(--muted-foreground); font-family: var(--font-code); font-size: var(--fs-tick); }
+.design-type { display: grid; gap: 10px; }
+.design-type > div { display: grid; grid-template-columns: 140px minmax(0, 1fr); align-items: baseline; gap: 12px; }
+.design-type code { color: var(--muted-foreground); font-family: var(--font-code); font-size: var(--fs-tick); }
+@media (max-width: 640px) { .design-type > div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* 휴대폰 머리띠: 경로는 마지막(현재 화면)만 남긴다 — 앞 묶음은 사이드바·쪽 머리 묶음 이름과 겹치고, 세 칸이
+   다 들어가지 않아 잘린 글자만 보였다(2026-10-02 검토). */
+@media (max-width: 640px) {
+  .page-crumbs li:not(.page-crumbs__current) { display: none; }
+  .page-crumbs li + li::before { display: none; }
+  .page-crumbs__current { overflow: hidden; text-overflow: ellipsis; }
+}
+.inline-notice > svg { flex: none; }
+
+/* 프로젝트 삭제(2026-10-02): 목록 행 오른쪽 휴지통(행 링크 위에 겹쳐 둬서 행 폭은 그대로) · 메뉴의 빨간 항목 */
+.project-rows > li { position: relative; }
+.project-rows .project-row { padding-right: 64px; }
+.project-row__delete {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  translate: 0 -50%;
+}
+.project-row__delete:hover { background: var(--destructive-soft); color: var(--destructive); }
+.project-row__delete:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+@media (pointer: coarse) { .project-row__delete { width: 44px; height: 44px; right: 8px; } }
+/* 이름 바꾸기(2026-10-05): 휴지통 왼쪽에 같은 모양. 행 링크 오른쪽 여백을 한 칸 더 비운다. */
+.project-rows .project-row:has(+ .project-row__rename) { padding-right: 104px; }
+.project-row__rename { right: 54px; }
+@media (hover: hover) { .project-row__rename:hover { background: var(--muted-bg); color: var(--foreground); } }
+@media (pointer: coarse) {
+  .project-rows .project-row:has(+ .project-row__rename) { padding-right: 112px; }
+  .project-row__rename { right: 56px; }
+}
+.dropdown__item--destructive,
+.dropdown__item--destructive > svg { color: var(--destructive); }
+.dropdown__item--destructive:hover,
+.dropdown__item--destructive:focus-visible { background: var(--destructive-soft); color: var(--destructive); }
+
+/* ── 노드 흐름(2026-10-02, n8n식) ─────────────────────────
+   노드 = 카드(머리: 아이콘·단계·이름·단계 화면 열기 / 설정 / 결과), 사이를 베지어 선으로 잇는다.
+   넓은 화면은 3열 지그재그 없이 왼→오른 3개씩 두 줄, 좁은 화면은 한 줄로 세운다. */
+.flow-page { min-width: 0; }
+.flow-canvas {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 56px;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--muted-bg);
+  background-image: radial-gradient(circle, color-mix(in oklch, var(--foreground) 14%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.flow-edges { position: absolute; inset: 0; z-index: 0; overflow: visible; pointer-events: none; }
+.flow-edge { fill: none; stroke: var(--chart-3); stroke-width: 1.75; }
+.flow-handle { fill: var(--background); stroke: var(--chart-3); stroke-width: 1.5; }
+/* 이동하는 점(2026-10-03 연구자 선택): 점이 0→6 연결선을 차례로 지나가고, 닿은 노드 테두리가 잠깐 켜진다.
+   점은 기본 숨김 — flow-edge-motion.ts가 움직이는 동안만 보인다. 색은 차트 주 색(--chart-1). */
+.flow-edge__dot { fill: var(--chart-1); stroke: var(--background); stroke-width: 2; opacity: 0; filter: drop-shadow(0 0 4px color-mix(in oklch, var(--chart-1) 70%, transparent)); }
+.flow-node[data-flow-lit] { animation: flow-node-lit 900ms ease-out; }
+@keyframes flow-node-lit {
+  0% { border-color: var(--chart-1); box-shadow: 0 0 0 0 color-mix(in oklch, var(--chart-1) 0%, transparent), var(--shadow); }
+  25% { border-color: var(--chart-1); box-shadow: 0 0 0 4px color-mix(in oklch, var(--chart-1) 28%, transparent), var(--shadow); }
+  100% { box-shadow: 0 0 0 0 transparent, var(--shadow); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-edge__dot { display: none; }
+  .flow-node[data-flow-lit] { animation: none; }
+}
+.flow-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+.flow-node__head { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 12px 0 14px; border-bottom: 1px solid var(--border); }
+.flow-node__icon { display: grid; width: 28px; height: 28px; flex: none; place-items: center; border-radius: var(--radius-sm); background: var(--primary); color: var(--primary-foreground); }
+.flow-node__title { min-width: 0; flex: 1; overflow: hidden; font-weight: var(--fw-semibold); text-overflow: ellipsis; white-space: nowrap; }
+.flow-node__step { margin-right: 6px; color: var(--muted-foreground); font-family: var(--font-number); font-variant-numeric: tabular-nums; }
+.flow-node__open { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border-radius: var(--radius-sm); color: var(--muted-foreground); }
+.flow-node__open:hover { background: var(--accent); color: var(--foreground); }
+.flow-node__open:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); }
+.flow-node__settings { display: grid; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+.flow-field { display: grid; gap: 4px; min-width: 0; }
+.flow-field__label { color: var(--muted-foreground); font-size: var(--fs-micro); font-weight: var(--fw-medium); }
+.flow-select { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-label); }
+.flow-select:focus-visible { outline: 3px solid var(--ring); outline-offset: 1px; }
+.flow-stale { display: grid; gap: 6px; margin-top: 6px; color: var(--ink); font-size: var(--fs-label); }
+.flow-stale__btn { justify-self: start; }
+.flow-node .seg { width: 100%; }
+.flow-node .seg__btn { flex: 1 1 auto; padding: 0 8px; font-size: var(--fs-micro); }
+.flow-node__result { display: grid; align-content: end; flex: 1; gap: 4px; padding: 12px 14px 14px; color: var(--ink-soft); font-size: var(--fs-micro); line-height: 1.5; }
+.flow-value { color: var(--foreground); font-family: var(--font-number); font-size: var(--fs-title); font-variant-numeric: tabular-nums; font-weight: var(--fw-semibold); }
+.flow-node .shi-grade-bar { margin-top: 4px; }
+.flow-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; margin: 0; }
+.flow-stats > div { display: grid; gap: 1px; }
+.flow-stats dt { color: var(--muted-foreground); }
+.flow-stats dd { margin: 0; color: var(--foreground); font-family: var(--font-number); font-size: var(--fs-body); font-variant-numeric: tabular-nums; font-weight: var(--fw-semibold); }
+.flow-link { display: inline-flex; min-height: 32px; align-items: center; gap: 6px; color: var(--foreground); font-weight: var(--fw-medium); text-underline-offset: 3px; }
+.flow-error { color: var(--destructive); }
+@media (max-width: 1100px) { .flow-canvas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 44px; padding: 20px; } }
+@media (max-width: 640px) { .flow-canvas { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 16px; } }
+@media (pointer: coarse) { .flow-link { min-height: 44px; } .flow-node__open { width: 44px; height: 44px; } }
+
+.flow-hint { margin: -2px 0 0; color: var(--muted-foreground); font-size: var(--fs-micro); line-height: 1.5; }
+/* 같은 줄 노드는 높이를 맞춘다(결과 칸이 아래로 붙는다) */
+.flow-canvas { align-items: stretch; }
+/* 설정이 없는 노드(0 자료·5 결과)는 결과를 위에 둔다 — 아래로 붙이면 머리 아래가 비어 보인다 */
+.flow-node:not(:has(.flow-node__settings)) .flow-node__result { align-content: start; }
+
+/* 손가락·좁은 화면 44px 대상(2026-10-02 전체 훑기): styles.css의 같은 규칙을 이 파일의 고정 높이(36px)가
+   덮어써 입력칸·선택·검색이 36px로 줄어 있었다 — 이 파일 끝에서 다시 정한다. */
+@media (pointer: coarse), (max-width: 1100px) {
+  .shi-cut input,
+  .shi-thresholds input,
+  select.shi-card__curvesel,
+  .evidence-search input,
+  .diagnosis-input input { min-height: 44px; }
+  .evidence-search { padding-block: 0; }
+  .shi-indicator__pick input[type='checkbox'] { width: 24px; height: 24px; }
+  .shi-indicator__pick { min-height: 44px; }
+}
+
+/* ── 고대비 기본 화면 규칙(2026-10-03 연구자 지시: 고대비가 기본, 켜고 끄기 없음) — 색 값은 tokens.css ── */
+/* 초점: 3px 실선 고리(옅은 반투명 고리 대신) */
+:focus-visible { outline: 3px solid var(--foreground) !important; outline-offset: 2px; box-shadow: none !important; }
+/* 링크는 밑줄로도 구분(색만으로 구분하지 않게) — 메뉴·단계 줄·단추 모양 링크는 제외 */
+main a:not(.button):not([role="tab"]):not(.stage-bar__step):not(.docs-card):not(.docs-step):not(.project-row):not(.stage-bar__view-btn) { text-decoration: underline; text-underline-offset: 3px; }
+/* 지금 위치(11-11 impeccable critique: 진한 안쪽 테두리가 키보드 초점 고리와 똑같아 보였다).
+   고대비는 유지하되 모양을 초점(바깥 선)과 다르게 — 사이드바는 반전 면(검정 바탕·흰 글자), 단계 줄은 검은 번호 원 + 굵은 글자. */
+.branched-menu__item[data-active] { font-weight: var(--fw-semibold); text-decoration: underline; text-underline-offset: 3px; }
+.sb-menu-button--active,
+.sb-menu-button--active:hover { background: var(--foreground); color: var(--background); font-weight: var(--fw-medium); }
+.sb-menu-item--with-action:has(> .sb-menu-button--active) .sb-menu-action { color: var(--background); }
+.sb-menu-item--with-action:has(> .sb-menu-button--active) .sb-menu-action:hover { background: var(--background); color: var(--foreground); }
+/* 수식 상자: 옅은 면 + 테두리 */
+.method-card__formula code { background: var(--muted-bg); color: var(--foreground); box-shadow: inset 0 0 0 1px var(--border); }
+/* 옅게 깔던 장식(점선 안내·등급 띠 그림)은 덜 흐리게 */
+.scoring-curve__grade { opacity: 0.22; } /* 11-11: 0.35는 곡선보다 등급 띠가 먼저 보였다 */
+.scoring-curve__guide,
+.scoring-curve__dots { opacity: 0.7; }
+.diagnosis-field--off { opacity: 0.8; }
+/* 끄기 상태는 흐림 대신 점선 테두리로 */
+.button:disabled,
+.seg__btn:disabled { opacity: 1; color: var(--muted-foreground); border-style: dashed; border-color: var(--border); }
+/* 흐림 마스크·색 전이는 끈다(흐림·전이 중간값이 글자를 옅게 보이게 함) */
+.stage-bar__scroll[data-fade-start],
+.stage-bar__scroll[data-fade-end] { mask-image: none; }
+*,
+*::before,
+*::after { transition-duration: 0s !important; }
+
+/* 카드 안에 카드 금지(DESIGN §5, 11-11 impeccable critique): 안에 카드 격자가 든 판은 껍데기를 벗기고 제목만 남긴다. */
+.content-panel:has(> .dist-grid),
+.content-panel:has(> .shi-domain .shi-card),
+.content-panel:has(> .method-grid),
+.content-panel:has(> .scoring-domain),
+.content-panel:has(> .validation-metrics) { padding: 0; border: 0; border-radius: 0; background: transparent; }
+/* 껍데기를 벗긴 판은 위 내용과의 경계가 선 대신 여백이다 — 제목이 앞 내용에 붙어 보이지 않게 위 여백을 넓힌다 */
+:is(.content-panel:has(> .dist-grid),
+  .content-panel:has(> .shi-domain .shi-card),
+  .content-panel:has(> .method-grid),
+  .content-panel:has(> .scoring-domain),
+  .content-panel:has(> .validation-metrics)):not(:first-child) { margin-top: 36px; }
+/* 판 안의 빈 상태 안내: 회색 면 상자(카드 안 카드) 대신 점선만 */
+.content-panel .shi-empty { padding: 16px 0 4px; border: 0; border-top: 1px dashed var(--line-strong); border-radius: 0; background: transparent; text-align: start; }

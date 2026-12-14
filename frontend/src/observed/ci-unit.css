@@ -1,0 +1,19 @@
+.ci-unit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+
+.ci-unit__label {
+  font-size: var(--fs-label);
+  font-weight: 600;
+}
+
+.ci-unit__note {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--fs-label);
+  color: var(--muted-foreground);
+}

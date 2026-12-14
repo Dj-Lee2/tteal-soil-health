@@ -1,0 +1,208 @@
+/* 토양건강성 평가 — 디자인 토큰 (유일한 원본)
+   2026-10-02 디자인 시스템 통일(연구자 승인). 바탕은 shadcn new-york v4 neutral(oklch).
+   2026-10-03 고대비가 기본(연구자 지시, 켜고 끄기 없음): 본문·보조 글자 7:1 이상, 입력칸·단추·판 테두리 3:1 이상.
+   새 색은 이 기준을 지킨다 — 브라우저 스모크 verifyContrastDefault가 실제 겹친 색으로 잰다.
+   규칙
+   - 색·글자·모서리·그림자는 여기 변수만 쓴다. 화면 CSS에 hex/rgb를 새로 쓰지 않는다.
+   - 아래 '시맨틱 이름'(--ink, --line, --surface-* …)은 예전 화면 CSS와의 호환 이름이다. 새 코드는
+     shadcn 이름(--foreground, --border, --muted-foreground …)을 먼저 쓴다.
+   - 의미 있는 색은 세 가지뿐: 경고(--warning-*), 위험(--destructive-*), 등급 5색(--grade-1..5).
+   - 차트는 한 계열: 주 시리즈 --chart-1(파랑), 기준·보조선 --chart-2(진회색), 안내선·러그 --chart-3(연회색).
+     점수 등급 띠만 등급 5색을 쓴다(연구자 결정 2026-10-02). */
+
+:root {
+  color-scheme: light;
+
+  /* 글꼴 */
+  --font-sans: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  /* 2026-10-03 ORFA 디자인 시스템을 따름: 글꼴은 Pretendard 하나, 숫자도 같은 글꼴 + tabular-nums */
+  --font-number: var(--font-sans);
+  --font-code: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* 글자 단계 — ORFA 디자인 시스템(2026-10-03 KRDS 기본 본문 17px)을 따른다.
+     본문 17 · 이름표·보조·단추 15(가장 작은 글자) · 카드 제목 18 · 구역 제목 20 · 쪽 제목 30(휴대폰 26) · 큰 숫자 44(휴대폰 36).
+     예외: 그래프 눈금·범례(SVG)와 사이드바 묶음 이름표만 14px(--fs-tick). */
+  --fs-tick: 14px;
+  --fs-micro: 15px;
+  --fs-label: 15px;
+  --fs-body: 17px;
+  --fs-control: 15px;
+  --fs-title: 18px;
+  --fs-section: 20px;
+  --fs-num: 20px;
+  --fs-h1: 30px;
+  --fs-hero: 34px;        /* 도구 안내(첫 화면) 목적 제목 전용 — 휴대폰에서는 --fs-h1 */
+  --fs-display: 44px;     /* 큰 결과 숫자(SHI·게이지) 전용 */
+  --fs-display-sm: 36px;
+  /* 굵기 4단계 — 쪽 제목·큰 숫자 700 · 제목 600 · 단추·이름표 500 · 본문 400 */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* 모서리 */
+  --radius: 0.625rem;              /* 10px: 카드·판 */
+  --radius-sm: calc(var(--radius) - 4px); /* 6px: 단추·입력칸·칩 */
+  --radius-lg: calc(var(--radius) + 4px); /* 14px: 큰 판·대화상자 */
+  --radius-xs: 3px;                /* 막대·눈금 같은 작은 표시 */
+  --radius-pill: 999px;
+
+  /* shadcn neutral */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1 0 0);
+  --primary: oklch(0 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.94 0 0);
+  --muted-bg: oklch(0.94 0 0);
+  --muted-foreground: oklch(0.32 0 0);
+  --accent: oklch(0.9 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --border: oklch(0.45 0 0);
+  --input: oklch(0.45 0 0);
+  --ring-color: oklch(0 0 0);
+  --sidebar: oklch(0.97 0 0);
+  --sidebar-foreground: oklch(0 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.9 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.45 0 0);
+  --sidebar-ring: oklch(0 0 0);
+  --sidebar-width: 16.5rem; /* ORFA와 같은 폭(264px) */
+  /* 브랜드 기호(떼알) — 먹색 타일 + 흰 기호. 다크에서는 밝은 타일 + 먹색 기호 */
+  --brand-tile: #171717;
+  --brand-glyph: #ffffff;
+  --sidebar-width-icon: 3rem;
+
+  /* 의미 색 */
+  --warning: #6b2c00;
+  --warning-soft: #fffbeb;
+  --warning-line: #9a3c00;
+  --warning-strong: #4a1d00;
+  --destructive: #8a0000;
+  --destructive-soft: #fff7f7;
+  --destructive-line: #b00000;
+  --destructive-strong: #5c0000;
+  --success: oklch(0.42 0.15 150);
+
+  /* 등급 5색(매우 낮음 → 매우 높음) — 두 모드 공통 */
+  --grade-1: #f04452;
+  --grade-2: #ff922b;
+  --grade-3: #fcc419;
+  --grade-4: #51cf66;
+  --grade-5: #15c47e;
+
+  /* 차트 한 계열 */
+  --chart-1: oklch(0.42 0.24 264);
+  --chart-2: oklch(0.2 0 0);
+  --chart-3: oklch(0.45 0 0);
+
+  /* 그림자·덮개 */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --overlay: rgb(0 0 0 / 0.4);
+  --shimmer: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.7) 48%, transparent 74%);
+  --ring: oklch(0 0 0);
+
+  /* ── 호환 이름(예전 화면 CSS) ── */
+  --canvas: var(--background);
+  --surface: var(--card);
+  --surface-muted: oklch(0.97 0 0);
+  --surface-hover: var(--accent);
+  --row-hover: oklch(0 0 0 / 7%);
+  --line: var(--border);
+  --line-strong: oklch(0.3 0 0);
+  --ink: var(--foreground);
+  --ink-soft: oklch(0.2 0 0);
+  --muted: oklch(0.32 0 0);
+  --navy: var(--primary);
+  --navy-soft: var(--muted-bg); /* 테두리 색(--border)을 바탕으로 빌리지 않는다 — 고대비 테두리는 진하다 */
+  --action-fill: var(--primary);
+  --action-fill-hover: oklch(0.25 0 0);
+  --green: var(--primary);
+  --green-dark: var(--primary);
+  --blue: var(--primary);
+  --green-soft: var(--secondary);
+  --green-wash: oklch(0.985 0 0);
+  --green-line: var(--line-strong);
+  --amber: var(--warning);
+  --amber-soft: var(--warning-soft);
+  --amber-line: var(--warning-line);
+  --amber-strong: var(--warning-strong);
+  --red: var(--destructive);
+  --red-soft: var(--destructive-soft);
+  --red-line: var(--destructive-line);
+  --red-strong: var(--destructive-strong);
+  --text-muted: var(--muted-foreground);
+
+  font-family: var(--font-sans);
+  font-synthesis: none;
+}
+
+/* 휴대폰은 쪽 제목만 한 단계 줄인다(본문·이름표는 그대로) — ORFA와 같음 */
+@media (max-width: 640px) {
+  :root { --fs-h1: 26px; }
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.12 0 0);
+  --primary: oklch(1 0 0);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.2 0 0);
+  --muted-bg: oklch(0.2 0 0);
+  --muted-foreground: oklch(0.86 0 0);
+  --accent: oklch(0.28 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --border: oklch(0.68 0 0);
+  --input: oklch(0.68 0 0);
+  --ring-color: oklch(1 0 0);
+  --sidebar: oklch(0.1 0 0);
+  --sidebar-foreground: oklch(1 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.28 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.68 0 0);
+  --sidebar-ring: oklch(1 0 0);
+  --brand-tile: #f2f2f2;
+  --brand-glyph: #171717;
+
+  --warning: #ffc266;
+  --warning-soft: #2f2513;
+  --warning-line: #ffb347;
+  --warning-strong: #ffd699;
+  --destructive: #ff9da4;
+  --destructive-soft: #381d21;
+  --destructive-line: #ff7a84;
+  --destructive-strong: #ffc2c6;
+
+  --chart-1: oklch(0.75 0.16 255);
+  --chart-2: oklch(0.92 0 0);
+  --chart-3: oklch(0.72 0 0);
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 8px 24px rgb(0 0 0 / 0.55);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 0.5);
+  --overlay: rgb(0 0 0 / 0.6);
+  --shimmer: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.08) 48%, transparent 74%);
+
+  --surface: oklch(0 0 0);
+  --surface-muted: oklch(0.1 0 0);
+  --line-strong: oklch(0.8 0 0);
+  --ink-soft: oklch(0.93 0 0);
+  --muted: oklch(0.86 0 0);
+  --action-fill-hover: oklch(0.85 0 0);
+  --green-wash: oklch(0.205 0 0);
+
+  /* 고대비 기본(2026-10-03) */
+  --ring: oklch(1 0 0);
+  --row-hover: oklch(1 0 0 / 10%);
+  --success: oklch(0.8 0.17 150);
+}

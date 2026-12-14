@@ -1,0 +1,262 @@
+{
+  "applicability": "Software testing and public synthetic demonstration only.",
+  "dictionary_version": "synthetic-indicator-dictionary-v0.1",
+  "directionality_used_for_mds": false,
+  "indicators": [
+    {
+      "aliases": [
+        "bulk_density",
+        "bd"
+      ],
+      "canonical_unit": "g cm-3",
+      "data_type": "number",
+      "definition": "Synthetic test value shaped like a bulk-density measurement; not observed.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "용적밀도",
+      "domain": "physical",
+      "indicator_id": "bulk_density",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    },
+    {
+      "aliases": [
+        "water_stable_aggregates",
+        "wsa"
+      ],
+      "canonical_unit": "%",
+      "data_type": "number",
+      "definition": "Synthetic test value shaped like a water-stable-aggregate measurement; not observed.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "내수성입단",
+      "domain": "physical",
+      "indicator_id": "water_stable_aggregates",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    },
+    {
+      "aliases": [
+        "available_water",
+        "awc"
+      ],
+      "canonical_unit": "% v/v",
+      "data_type": "number",
+      "definition": "Synthetic test value shaped like an available-water measurement; not observed.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "유효수분",
+      "domain": "physical",
+      "indicator_id": "available_water",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    },
+    {
+      "aliases": [
+        "ph",
+        "soil_ph"
+      ],
+      "canonical_unit": "1",
+      "data_type": "number",
+      "definition": "Synthetic test value shaped like a pH measurement; not observed.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "pH",
+      "domain": "chemical",
+      "indicator_id": "ph",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    },
+    {
+      "aliases": [
+        "organic_matter",
+        "om"
+      ],
+      "canonical_unit": "g kg-1",
+      "data_type": "number",
+      "definition": "Synthetic test value shaped like an organic-matter measurement; not observed.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "유기물",
+      "domain": "chemical",
+      "indicator_id": "organic_matter",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    },
+    {
+      "aliases": [
+        "total_nitrogen",
+        "tn"
+      ],
+      "canonical_unit": "g kg-1",
+      "data_type": "number",
+      "definition": "Synthetic test value shaped like a total-nitrogen measurement; not observed.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "총질소",
+      "domain": "chemical",
+      "indicator_id": "total_nitrogen",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    },
+    {
+      "aliases": [
+        "available_phosphorus",
+        "available_p"
+      ],
+      "canonical_unit": "mg kg-1",
+      "data_type": "number",
+      "definition": "Synthetic test value shaped like an available-phosphorus measurement; not observed.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "유효인산",
+      "domain": "chemical",
+      "indicator_id": "available_phosphorus",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    },
+    {
+      "aliases": [
+        "cation_exchange_capacity",
+        "cec"
+      ],
+      "canonical_unit": "cmolc kg-1",
+      "data_type": "number",
+      "definition": "Synthetic test value shaped like a cation-exchange-capacity measurement; not observed.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "양이온교환용량",
+      "domain": "chemical",
+      "indicator_id": "cation_exchange_capacity",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    },
+    {
+      "aliases": [
+        "microbial_biomass_carbon",
+        "mbc"
+      ],
+      "canonical_unit": "mg C kg-1",
+      "data_type": "number",
+      "definition": "Synthetic test value shaped like a microbial-biomass-carbon measurement; not observed.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "미생물체탄소",
+      "domain": "biological",
+      "indicator_id": "microbial_biomass_carbon",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    },
+    {
+      "aliases": [
+        "dehydrogenase_activity",
+        "dha"
+      ],
+      "canonical_unit": "synthetic activity unit",
+      "data_type": "number",
+      "definition": "Synthetic test-only enzyme-activity value with no laboratory method equivalence.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "탈수소효소활성",
+      "domain": "biological",
+      "indicator_id": "dehydrogenase_activity",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    },
+    {
+      "aliases": [
+        "beta_glucosidase_activity",
+        "beta_glucosidase"
+      ],
+      "canonical_unit": "synthetic activity unit",
+      "data_type": "number",
+      "definition": "Synthetic test-only beta-glucosidase value with no laboratory method equivalence.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "β-glucosidase",
+      "domain": "biological",
+      "indicator_id": "beta_glucosidase_activity",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    },
+    {
+      "aliases": [
+        "soil_respiration",
+        "respiration"
+      ],
+      "canonical_unit": "mg CO2-C kg-1 d-1",
+      "data_type": "number",
+      "definition": "Synthetic test value shaped like a soil-respiration measurement; not observed.",
+      "direction_candidate": null,
+      "direction_status": "unverified_not_used_in_mds",
+      "display_name": "토양호흡",
+      "domain": "biological",
+      "indicator_id": "soil_respiration",
+      "measurement_method_code": "SYNTHETIC_NOT_MEASURED",
+      "missing_codes": [
+        "",
+        "NA",
+        "ND"
+      ],
+      "synthetic": true
+    }
+  ],
+  "source": "Deterministic code-generated demonstration metadata; no observed soil or personal data.",
+  "synthetic": true,
+  "validation_level": "exploratory"
+}

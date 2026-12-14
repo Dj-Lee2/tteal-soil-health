@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "soil-health-backend"
+version = "0.3.0"
+description = "FastAPI backend foundation for the Soil Health Model Builder"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "soil-mds-analysis-engine",
+  "uvicorn[standard]>=0.34,<1",
+]
+
+[project.optional-dependencies]
+local = [
+  "alembic>=1.14,<2",
+  "openpyxl>=3.1,<4",
+  "psycopg[binary]>=3.2,<4",
+  "python-multipart>=0.0.18,<1",
+  "sqlalchemy>=2.0.36,<3",
+]
+
+[dependency-groups]
+dev = [
+  "httpx2>=2.12,<3",
+  "mypy>=1.14,<2",
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8",
+  "ruff>=0.9,<1",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.uv.sources]
+soil-mds-analysis-engine = { path = "../analysis_engine", editable = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/soil_health"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+pythonpath = [".."]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["soil_health"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+strict = true
+warn_unreachable = true
+show_error_codes = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["alembic.*", "openpyxl.*"]
+ignore_missing_imports = true

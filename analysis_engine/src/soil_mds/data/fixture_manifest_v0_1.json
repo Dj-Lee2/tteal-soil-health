@@ -1,0 +1,24 @@
+{
+  "dataset_id": "synthetic-organic-soil-demo",
+  "dataset_version": "synthetic-organic-soil-v0.1",
+  "dictionary_path": "indicator_dictionary_v0_1.json",
+  "dictionary_sha256": "1835a8fb9098cd306eb9345be505cff12e5bd7722016c2af271ae3ecfba75c56",
+  "dictionary_version": "synthetic-indicator-dictionary-v0.1",
+  "fixture_path": "synthetic_organic_soil_v0_1.csv",
+  "fixture_sha256": "da38eabfb2953e731d72edc1b40523cb11b2adad3aca406ee8e321fc800b3167",
+  "generation": {
+    "disclaimer": "Synthetic software-test fixture, not observed research data or agronomic reference values.",
+    "randomness": "none; deterministic trigonometric construction",
+    "script": "scripts/generate_synthetic_fixture.py"
+  },
+  "indicator_count": 12,
+  "manifest_version": "fixture-manifest-v0.1",
+  "row_count": 72,
+  "site_count": 72,
+  "synthetic": true,
+  "validation_level": "exploratory",
+  "years": [
+    2023,
+    2024
+  ]
+}

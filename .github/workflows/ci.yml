@@ -1,0 +1,133 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install frontend dependencies
+        run: npm ci --no-audit --no-fund
+        timeout-minutes: 8
+        env:
+          NPM_CONFIG_PROGRESS: "false"
+
+      - name: Install browser for frontend smoke
+        run: npx playwright-core install --with-deps chromium
+
+      - name: Test, typecheck, and build frontend
+        run: npm run check
+
+      - name: Audit production JavaScript dependencies
+        run: npm audit --audit-level=high --omit=dev
+
+      # 개발 도구(vite·vitest 등) 권고는 배포물에 들어가지 않으므로 기록만 하고 막지 않는다.
+      - name: Audit development JavaScript dependencies (report only)
+        continue-on-error: true
+        run: npm audit --audit-level=high
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify private research data boundary
+        run: python scripts/verify_private_research_boundary.py
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: |
+            analysis_engine/uv.lock
+            backend/uv.lock
+
+      - name: Sync analysis engine
+        run: uv sync --project analysis_engine --frozen
+
+      - name: Verify analysis engine
+        run: |
+          uv run --project analysis_engine ruff format --check analysis_engine
+          uv run --project analysis_engine ruff check analysis_engine
+          uv run --project analysis_engine mypy --config-file analysis_engine/pyproject.toml analysis_engine/src
+          uv run --project analysis_engine pytest -q analysis_engine/tests
+
+      - name: Sync backend and local analysis dependency
+        run: uv sync --project backend --frozen --extra local
+
+      - name: Verify backend
+        run: |
+          uv run --project backend --no-sync ruff format --check backend
+          uv run --project backend --no-sync ruff check backend
+          uv run --project backend --no-sync mypy --config-file backend/pyproject.toml backend/src backend/tests
+          uv run --project backend --no-sync pytest -q backend/tests
+
+      - name: Audit installed Python dependencies
+        run: uvx --from pip-audit pip-audit --path backend/.venv/lib/python3.12/site-packages --progress-spinner=off
+
+      - name: Full-stack public-demo smoke
+        env:
+          SOIL_MODE: public_demo
+          SOIL_SPA_DIST_DIR: ${{ github.workspace }}/dist
+        run: |
+          uv run --project backend --no-sync uvicorn soil_health.main:app --host 127.0.0.1 --port 8765 > /tmp/soil-health.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          python - <<'PY'
+          import time
+          import urllib.request
+
+          for _ in range(100):
+              try:
+                  with urllib.request.urlopen("http://127.0.0.1:8765/health/ready", timeout=1) as response:
+                      if response.status == 200:
+                          break
+              except Exception:
+                  time.sleep(0.1)
+          else:
+              raise SystemExit("full-stack server did not become ready")
+          PY
+          python scripts/verify-public-demo.py http://127.0.0.1:8765
+
+      - name: Build and smoke immutable container
+        run: |
+          image="soil-health-public-demo:${GITHUB_SHA}"
+          docker build --label "org.opencontainers.image.revision=${GITHUB_SHA}" --tag "$image" .
+          container="$(docker run --detach --publish 127.0.0.1:8766:8000 "$image")"
+          cleanup_container() {
+            docker logs "$container" || true
+            docker stop "$container" || true
+          }
+          trap cleanup_container EXIT
+          python - <<'PY'
+          import time
+          import urllib.request
+
+          for _ in range(120):
+              try:
+                  with urllib.request.urlopen("http://127.0.0.1:8766/health/ready", timeout=1) as response:
+                      if response.status == 200:
+                          break
+              except Exception:
+                  time.sleep(0.25)
+          else:
+              raise SystemExit("container did not become ready")
+          PY
+          python scripts/verify-public-demo.py http://127.0.0.1:8766
+          test "$(docker inspect --format '{{.Config.User}}' "$container")" = "app"
