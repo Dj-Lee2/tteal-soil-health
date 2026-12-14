@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>떼알 토양건강성 · 시료 비교</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 42 42" aria-hidden="true"><path fill="#244d46" d="M1 24l20 10 20-10v8L21 42 1 32z"/><path fill="#bd552b" d="M1 14l20 10 20-10v7L21 31 1 21z"/><path fill="#d59250" d="M1 11L21 1l20 10-20 10z"/></svg>
+    떼알 <span>토양건강성</span>
+  </div>
+  <span class="badge">합성 데이터</span>
+</header>
+<main>
+  <noscript>시료 비교를 사용하려면 자바스크립트를 켜 주세요.</noscript>
+  <div class="intro">
+    <div><h1>토양 시료 비교</h1><p>가상의 경작지 6곳에서 두 시료를 골라 차이를 살펴보세요.</p></div>
+    <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></svg>초기화</button>
+  </div>
+  <div class="choices">
+    <div><label for="base">A · 기준 시료</label><select id="base"></select></div>
+    <button id="swap" aria-label="기준 시료와 비교 시료 맞바꾸기" title="시료 맞바꾸기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-5-5M21 16H4l5 5"/></svg>
+    </button>
+    <div><label for="other">B · 비교 시료</label><select id="other"></select></div>
+    <svg class="core" viewBox="0 0 220 150" aria-hidden="true">
+      <path fill="#9a512e" d="M27 52l86 23 79-23v64l-79 30-86-30z"/>
+      <path fill="#d09b61" d="M27 102q35-6 86 17l79-18v15l-79 30-86-30z"/>
+      <path fill="#633729" d="M27 52l86 23 79-23v26q-40-2-79 29-38-24-86-18z"/>
+      <path fill="#331e1b" opacity=".25" d="M113 75l79-23v64l-79 30z"/>
+      <path fill="#98b16a" d="M27 52l81-25 84 25-79 28z"/>
+      <path fill="#5c824f" d="M27 52l86 28 79-28v8l-79 28-86-28z"/>
+      <path fill="none" stroke="#f4d89a" stroke-linecap="round" stroke-width="2" d="M79 72l-7 10 12 17-4 20m-8-37L59 93l-10 1m33 3 12 2 6 10m52-36-6 16 7 12-9 22m3-35 18-1 11 10m-27 14-12 4-6 10"/>
+      <g fill="#215843"><path d="M97 56Q96 15 59 12q2 30 38 44M98 56Q99 5 136 4q-6 35-38 52M130 58q3-33 28-32-6 27-28 32M130 58q-22-9-17-26 17 8 17 26"/></g>
+      <path fill="#446f3e" d="M53 52l-7-16 14 11 4-12 3 18zm105 3 1-17 6 10 10-6-6 12z"/>
+      <path stroke="#e1af79" stroke-dasharray="1 14 4 16" stroke-width="4" stroke-linecap="round" d="M36 80l70 19m-67 11 65 18m22-31 58-23m-60 51 60-17"/>
+    </svg>
+  </div>
+  <div class="charts">
+    <section class="panel" aria-labelledby="barTitle">
+      <div class="top"><h2 id="barTitle">항목별 비교</h2>
+        <div class="legend"><span id="aName"></span><span id="bName"></span></div>
+      </div>
+      <div id="bars"></div>
+      <p class="note">눈금은 표시 범위입니다. 항목마다 단위가 달라 같은 항목 안에서만 비교하세요.</p>
+    </section>
+    <section class="panel" aria-labelledby="partTitle">
+      <h2 id="partTitle">토양 입자 구성</h2>
+      <p class="note">시료별 전체 입자를 100%로 나타냈습니다.</p>
+      <div id="parts"></div>
+    </section>
+  </div>
+  <details id="tableView">
+    <summary>수치와 차이를 표로 보기</summary>
+    <table>
+      <caption>두 시료의 합성 수치 · 차이는 B에서 A를 뺀 값입니다. 비율 차이는 퍼센트포인트(%p)입니다.</caption>
+      <thead id="cols"></thead><tbody id="rows"></tbody>
+    </table>
+  </details>
+  <div class="sr" role="status" id="status"></div>
+</main>
+<footer>모든 이름과 값은 시각화용 예시입니다. 토양 건강 등급이나 농사 처방을 제공하지 않습니다.</footer>
+</body>
+</html>
